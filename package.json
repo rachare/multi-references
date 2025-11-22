@@ -1,0 +1,249 @@
+{
+  "name": "multi-references",
+  "displayName": "Multi-References View",
+  "description": "Find and view references for multiple symbols in a single view.",
+  "version": "0.1.0",
+  "publisher": "rreddyt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rachare/multi-references.git"
+  },
+  "categories": ["Other", "Programming Languages"],
+  "keywords": ["references", "implementations", "call hierarchy", "code navigation", "multi-view"],
+  "engines": {
+    "vscode": "^1.67.0"
+  },
+  "activationEvents": [
+    "onCommand:multi-references-view.findReferences"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "multi-references-view.findReferences",
+        "title": "Find All References",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.findReferencesAppend",
+        "title": "Find and Append References",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.findImplementations",
+        "title": "Find All Implementations",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.findImplementationsAppend",
+        "title": "Find and Append Implementations",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.findTypeDefinitions",
+        "title": "Find All Type Definitions",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.findTypeDefinitionsAppend",
+        "title": "Find and Append Type Definitions",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.clear",
+        "title": "Clear",
+        "category": "Multi-References",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "multi-references-view.removeSymbolGroup",
+        "title": "Remove Symbol Group",
+        "category": "Multi-References",
+        "icon": "$(close)"
+      },
+      {
+        "command": "multi-references-view.refresh",
+        "title": "Refresh",
+        "category": "Multi-References",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "multi-references-view.showCallHierarchy",
+        "title": "Show Call Hierarchy",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.showCallHierarchyAppend",
+        "title": "Show and Append Call Hierarchy",
+        "category": "Multi-References"
+      },
+      {
+        "command": "multi-references-view.showIncomingCalls",
+        "title": "Show Incoming Calls",
+        "category": "Multi-References",
+        "icon": "$(call-incoming)"
+      },
+      {
+        "command": "multi-references-view.showOutgoingCalls",
+        "title": "Show Outgoing Calls",
+        "category": "Multi-References",
+        "icon": "$(call-outgoing)"
+      },
+      {
+        "command": "multi-references-view.removeCallItem",
+        "title": "Remove Call Item",
+        "category": "Multi-References",
+        "icon": "$(close)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multi-references-view",
+          "icon": "$(type-hierarchy)",
+          "title": "Multi-References"
+        }
+      ],
+      "panel": [
+        {
+          "id": "multi-references-view",
+          "icon": "$(type-hierarchy)",
+          "title": "Multi-References"
+        }
+      ]
+    },
+    "views": {
+      "multi-references-view": [
+        {
+          "id": "multi-references.references.tree",
+          "name": "References"
+        },
+        {
+          "id": "multi-references.implementations.tree",
+          "name": "Implementations"
+        },
+        {
+          "id": "multi-references.calls.tree",
+          "name": "Call Hierarchy"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "multi-references-view.submenu",
+        "label": "Multi-References"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "multi-references-view.submenu",
+          "when": "editorHasReferenceProvider || editorHasImplementationProvider || editorHasTypeDefinitionProvider || editorHasCallHierarchyProvider",
+          "group": "navigation@5"
+        }
+      ],
+      "multi-references-view.submenu": [
+        {
+          "command": "multi-references-view.findReferences",
+          "when": "editorHasReferenceProvider",
+          "group": "1_find"
+        },
+        {
+          "command": "multi-references-view.findReferencesAppend",
+          "when": "editorHasReferenceProvider",
+          "group": "1_find"
+        },
+        {
+          "command": "multi-references-view.findImplementations",
+          "when": "editorHasImplementationProvider",
+          "group": "2_impl"
+        },
+        {
+          "command": "multi-references-view.findImplementationsAppend",
+          "when": "editorHasImplementationProvider",
+          "group": "2_impl"
+        },
+        {
+          "command": "multi-references-view.findTypeDefinitions",
+          "when": "editorHasTypeDefinitionProvider",
+          "group": "3_type"
+        },
+        {
+          "command": "multi-references-view.findTypeDefinitionsAppend",
+          "when": "editorHasTypeDefinitionProvider",
+          "group": "3_type"
+        },
+        {
+          "command": "multi-references-view.showCallHierarchy",
+          "when": "editorHasCallHierarchyProvider",
+          "group": "4_call",
+          "order": 1
+        },
+        {
+          "command": "multi-references-view.showCallHierarchyAppend",
+          "when": "editorHasCallHierarchyProvider",
+          "group": "4_call",
+          "order": 2
+        }
+      ],
+      "view/title": [
+        {
+          "command": "multi-references-view.clear",
+          "group": "navigation@1",
+          "when": "view == multi-references.references.tree"
+        },
+        {
+          "command": "multi-references-view.clear",
+          "group": "navigation@1",
+          "when": "view == multi-references.implementations.tree"
+        },
+        {
+          "command": "multi-references-view.clear",
+          "group": "navigation@1",
+          "when": "view == multi-references.calls.tree"
+        },
+        {
+          "command": "multi-references-view.showIncomingCalls",
+          "group": "navigation@1",
+          "when": "view == multi-references.calls.tree",
+          "icon": "$(call-incoming)"
+        },
+        {
+          "command": "multi-references-view.showOutgoingCalls",
+          "group": "navigation@1",
+          "when": "view == multi-references.calls.tree",
+          "icon": "$(call-outgoing)"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "multi-references-view.refresh",
+          "when": "viewItem == symbol-group || viewItem == call-item",
+          "group": "inline"
+        },
+        {
+          "command": "multi-references-view.removeSymbolGroup",
+          "when": "viewItem == symbol-group",
+          "group": "inline"
+        },
+        {
+          "command": "multi-references-view.removeCallItem",
+          "when": "viewItem == call-item",
+          "group": "inline",
+          "icon": "$(close)"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.67.0",
+    "@types/node": "22.x",
+    "typescript": "^5.3.3"
+  }
+}
