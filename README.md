@@ -18,6 +18,12 @@ Multi-References View solves this by providing **three independent, persistent v
 
 Each view maintains its own state and history, allowing you to arrange and cross-reference them as needed.
 
+## Usage Guide
+
+![Usage Guide](media/UsageGuide.gif)
+
+The animation above demonstrates the key features of Multi-References View in action.
+
 ## Key Features
 
 ### 🎯 Independent Views
