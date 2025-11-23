@@ -56,15 +56,26 @@ export function activate(context: vscode.ExtensionContext) {
 		// Legacy command
 		vscode.commands.registerCommand('multi-references-view.find', (...args: any[]) => vscode.commands.executeCommand('multi-references-view.findReferences', ...args)),
 		
-		// Other commands
+		// Clear commands - one for each view
 		vscode.commands.registerCommand('multi-references-view.clear', () => {
+			// Legacy command - clears the active tree
 			const activeTree = trees.find(t => t.isActive);
 			if (activeTree) {
 				activeTree.clearInput();
 			}
 		}),
+		vscode.commands.registerCommand('multi-references-view.clearReferences', () => {
+			trees[0].clearInput();
+		}),
+		vscode.commands.registerCommand('multi-references-view.clearImplementations', () => {
+			trees[1].clearInput();
+		}),
+		vscode.commands.registerCommand('multi-references-view.clearCalls', () => {
+			trees[2].clearInput();
+		}),
 		vscode.commands.registerCommand('multi-references-view.removeReferenceItem', references.removeReferenceItem),
 		vscode.commands.registerCommand('multi-references-view.removeCallItem', calls.removeCallItem),
+		vscode.commands.registerCommand('multi-references-view.copyHierarchyPath', calls.copyHierarchyPath),
 		vscode.commands.registerCommand('multi-references-view.copy', references.copyCommand),
 		vscode.commands.registerCommand('multi-references-view.copyAll', references.copyAllCommand),
 		vscode.commands.registerCommand('multi-references-view.copyPath', references.copyPathCommand),

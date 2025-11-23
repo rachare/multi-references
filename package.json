@@ -57,6 +57,24 @@
         "icon": "$(clear-all)"
       },
       {
+        "command": "multi-references-view.clearReferences",
+        "title": "Clear References",
+        "category": "Multi-References",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "multi-references-view.clearImplementations",
+        "title": "Clear Implementations",
+        "category": "Multi-References",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "multi-references-view.clearCalls",
+        "title": "Clear Calls",
+        "category": "Multi-References",
+        "icon": "$(clear-all)"
+      },
+      {
         "command": "multi-references-view.removeSymbolGroup",
         "title": "Remove Symbol Group",
         "category": "Multi-References",
@@ -95,6 +113,12 @@
         "title": "Remove Call Item",
         "category": "Multi-References",
         "icon": "$(close)"
+      },
+      {
+        "command": "multi-references-view.copyHierarchyPath",
+        "title": "Copy Hierarchy Path",
+        "category": "Multi-References",
+        "icon": "$(copy)"
       }
     ],
     "viewsContainers": {
@@ -189,17 +213,17 @@
       ],
       "view/title": [
         {
-          "command": "multi-references-view.clear",
+          "command": "multi-references-view.clearReferences",
           "group": "navigation@1",
           "when": "view == multi-references.references.tree"
         },
         {
-          "command": "multi-references-view.clear",
+          "command": "multi-references-view.clearImplementations",
           "group": "navigation@1",
           "when": "view == multi-references.implementations.tree"
         },
         {
-          "command": "multi-references-view.clear",
+          "command": "multi-references-view.clearCalls",
           "group": "navigation@1",
           "when": "view == multi-references.calls.tree"
         },
@@ -232,6 +256,11 @@
           "when": "viewItem == call-item",
           "group": "inline",
           "icon": "$(close)"
+        },
+        {
+          "command": "multi-references-view.copyHierarchyPath",
+          "when": "viewItem == call-item && multi-references-view.callHierarchyMode == 'showIncoming'",
+          "group": "context"
         }
       ]
     }

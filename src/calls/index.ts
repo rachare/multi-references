@@ -52,6 +52,14 @@ export function removeCallItem(item: CallItem | unknown): void {
 	}
 }
 
+export function copyHierarchyPath(item: CallItem | unknown): void {
+	if (item instanceof CallItem) {
+		const path = item.getHierarchyPath();
+		vscode.env.clipboard.writeText(path);
+		vscode.window.showInformationMessage(`Copied hierarchy path to clipboard: ${item.item.name}`);
+	}
+}
+
 class RichCallsDirection {
 
 	private static _key = 'multi-references-view.callHierarchyMode';

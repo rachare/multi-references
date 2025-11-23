@@ -95,6 +95,23 @@ export class CallItem {
 	remove(): void {
 		this.model.remove(this);
 	}
+
+	getHierarchyPath(): string {
+		const path: CallItem[] = [];
+		let current: CallItem | undefined = this;
+		
+		// Build path from current item to root
+		while (current) {
+			path.unshift(current);
+			current = current.parent;
+		}
+
+		// Format with progressive indentation
+		return path.map((item, index) => {
+			const indent = '  '.repeat(index);
+			return `${indent}${item.item.name}`;
+		}).join('\n');
+	}
 }
 
 class CallsModel implements SymbolItemNavigation<CallItem>, SymbolItemEditorHighlights<CallItem>, SymbolItemDragAndDrop<CallItem> {
